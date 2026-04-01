@@ -1,26 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@600&family=Cormorant+Unicase:wght@600&family=Cormorant+Upright:wght@600&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sand-50: #f6f7f8;
+  --white: #ffffff;
+  --ink-900: #1a1a2e;
+  --ink-700: #2d2d44;
+  --ink-600: #4a4a5a;
+  --ink-500: #6b6b7a;
+  --tide-600: #006ca5;
+  --tide-700: #005a8a;
+  --border-subtle: rgba(26, 26, 46, 0.05);
+  --border-card: rgba(26, 26, 46, 0.1);
+  --shadow-card: 0 1px 3px rgba(26, 26, 46, 0.08);
+  --shadow-card-hover: 0 4px 16px rgba(26, 26, 46, 0.12);
+  --radius: 4px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-radius: 4px !important;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background: var(--sand-50);
+  color: var(--ink-900);
+}
+
+h1 {
+  font-family: 'Cormorant Unicase', Georgia, serif;
+  font-weight: 600;
+}
+
+h2 {
+  font-family: 'Cormorant Infant', Georgia, serif;
+  font-weight: 600;
+}
+
+h3 {
+  font-family: 'Cormorant Upright', Georgia, serif;
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Card hover */
+.card-hover:hover {
+  box-shadow: 0 4px 16px rgba(26,26,46,0.12) !important;
+}
+
+/* Prose styles for blog posts */
+.prose p {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--ink-600);
+  margin-bottom: 1.25rem;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  margin: 2rem 0 1rem;
+  color: var(--ink-900);
+}
+
+.prose h3 {
+  font-size: 1.25rem;
+  margin: 1.5rem 0 0.75rem;
+  color: var(--ink-900);
+}
+
+.prose ul, .prose ol {
+  margin: 0 0 1.25rem 1.5rem;
+  color: var(--ink-600);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+}
+
+.prose strong {
+  color: var(--ink-900);
+}
+
+.prose code {
+  background: #1a1a2e;
+  color: #e0e0e0;
+  padding: 2px 6px;
+  border-radius: 3px !important;
+  font-size: 0.95rem;
+}
+
+.prose pre {
+  background: #1a1a2e;
+  color: #e0e0e0;
+  padding: 1.25rem;
+  border-radius: 4px !important;
+  overflow-x: auto;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--tide-600);
+  padding: 0.75rem 1.25rem;
+  margin: 0 0 1.25rem;
+  background: rgba(0, 108, 165, 0.04);
+  color: var(--ink-700);
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
