@@ -102,7 +102,7 @@ export default async function ProductPage({
             >
               About
             </h2>
-            <p
+            <div
               style={{
                 fontSize: "0.9375rem",
                 color: "#4a4a5a",
@@ -110,8 +110,68 @@ export default async function ProductPage({
                 marginBottom: 16,
               }}
             >
-              {product.description}
-            </p>
+              {product.description.split("\n\n").map((para, i) => (
+                <p key={i} style={{ marginBottom: 12 }}>{para}</p>
+              ))}
+            </div>
+          </>
+        )}
+
+        {product.coreCapabilities && product.coreCapabilities.length > 0 && (
+          <>
+            <h2
+              style={{
+                fontSize: "1.125rem",
+                fontWeight: 700,
+                color: "#1a1a2e",
+                margin: "28px 0 12px",
+              }}
+            >
+              Core Capabilities
+            </h2>
+            <ul
+              style={{
+                margin: "0 0 16px 20px",
+                color: "#4a4a5a",
+                fontSize: "0.9375rem",
+                lineHeight: 1.7,
+                columns: 2,
+                columnGap: 32,
+              }}
+            >
+              {product.coreCapabilities.map((cap, i) => (
+                <li key={i} style={{ marginBottom: 6, breakInside: "avoid" }}>
+                  {cap}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {product.whatMakesThisDifferent && (
+          <>
+            <h2
+              style={{
+                fontSize: "1.125rem",
+                fontWeight: 700,
+                color: "#1a1a2e",
+                margin: "28px 0 12px",
+              }}
+            >
+              What Makes This Different
+            </h2>
+            <div
+              style={{
+                fontSize: "0.9375rem",
+                color: "#4a4a5a",
+                lineHeight: 1.7,
+                marginBottom: 16,
+              }}
+            >
+              {product.whatMakesThisDifferent.split("\n\n").map((para, i) => (
+                <p key={i} style={{ marginBottom: 12 }}>{para}</p>
+              ))}
+            </div>
           </>
         )}
 
@@ -144,7 +204,131 @@ export default async function ProductPage({
           </>
         )}
 
-        {/* Reviews section */}
+        {product.versionHistory && product.versionHistory.length > 0 && (
+          <>
+            <h2
+              style={{
+                fontSize: "1.125rem",
+                fontWeight: 700,
+                color: "#1a1a2e",
+                margin: "28px 0 12px",
+              }}
+            >
+              Version History
+            </h2>
+            <div style={{ marginBottom: 16 }}>
+              {product.versionHistory.map((v, i) => (
+                <div key={i} style={{ marginBottom: 12 }}>
+                  <span style={{ fontWeight: 600, color: "#1a1a2e", fontSize: "0.9375rem" }}>
+                    {v.version}
+                  </span>
+                  <span style={{ color: "#6b6b7a", fontSize: "0.8125rem", marginLeft: 8 }}>
+                    {v.date}
+                  </span>
+                  <p style={{ color: "#4a4a5a", fontSize: "0.875rem", lineHeight: 1.6, margin: "4px 0 0" }}>
+                    {v.notes}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {product.bundledSkills && product.bundledSkills.length > 0 && (
+          <>
+            <h2
+              style={{
+                fontSize: "1.125rem",
+                fontWeight: 700,
+                color: "#1a1a2e",
+                margin: "28px 0 12px",
+              }}
+            >
+              Works Well With
+            </h2>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
+              {product.bundledSkills.map((skill, i) => {
+                const linked = allProducts.find((p) => p.title === skill);
+                return linked ? (
+                  <Link
+                    key={i}
+                    href={`/products/${linked.slug}`}
+                    style={{
+                      display: "inline-block",
+                      padding: "6px 14px",
+                      borderRadius: 4,
+                      fontSize: "0.8125rem",
+                      fontWeight: 500,
+                      background: "#f0f4f8",
+                      color: "#006ca5",
+                      border: "1px solid rgba(0,108,165,0.15)",
+                      textDecoration: "none",
+                    }}
+                  >
+                    {skill}
+                  </Link>
+                ) : (
+                  <span
+                    key={i}
+                    style={{
+                      display: "inline-block",
+                      padding: "6px 14px",
+                      borderRadius: 4,
+                      fontSize: "0.8125rem",
+                      fontWeight: 500,
+                      background: "#f0f4f8",
+                      color: "#4a4a5a",
+                      border: "1px solid rgba(26,26,46,0.08)",
+                    }}
+                  >
+                    {skill}
+                  </span>
+                );
+              })}
+            </div>
+          </>
+        )}
+
+        {/* Seed reviews (pre-populated) */}
+        {product.seedReviews && product.seedReviews.length > 0 && (
+          <div style={{ marginTop: 32 }}>
+            <h2
+              style={{
+                fontSize: "1.125rem",
+                fontWeight: 700,
+                color: "#1a1a2e",
+                marginBottom: 16,
+              }}
+            >
+              What Builders Say
+            </h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 24 }}>
+              {product.seedReviews.map((review, i) => (
+                <div
+                  key={i}
+                  style={{
+                    background: "#ffffff",
+                    border: "1px solid rgba(26,26,46,0.08)",
+                    borderRadius: 4,
+                    padding: "16px 20px",
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
+                    <span style={{ fontSize: "0.875rem", fontWeight: 600, color: "#1a1a2e" }}>
+                      {review.name}
+                    </span>
+                    <span>{"⭐".repeat(review.rating)}</span>
+                  </div>
+                  <p style={{ fontSize: "0.875rem", color: "#4a4a5a", lineHeight: 1.6 }}>
+                    {review.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Live reviews from DB */}
         <ReviewsSection productSlug={product.slug} />
       </div>
 

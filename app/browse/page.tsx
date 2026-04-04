@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import products from "@/lib/products.json";
 import type { Product } from "@/lib/types";
 import { ProductCard } from "@/components/ProductCard";
+import AgentMatchmaker from "@/components/AgentMatchmaker";
 
 const allProducts = products as Product[];
 const categories = ["All", "Personas", "Skills", "Guides", "Services"];
@@ -138,6 +139,7 @@ export default function BrowsePage() {
 
       <div style={{ padding: "40px 24px", background: "#f6f7f8" }}>
         <div style={{ maxWidth: 1152, margin: "0 auto" }}>
+          <AgentMatchmaker />
           {filtered.length === 0 ? (
             <p style={{ color: "#6b6b7a", fontSize: "0.875rem" }}>
               No products found.
